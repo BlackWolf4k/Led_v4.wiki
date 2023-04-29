@@ -70,3 +70,4 @@ http://sleds.com:81/?code=7&board_id=1&token=648801b60d1395da07cb1cd506a5d64a839
 The server may also respond with a **ERROR JSON**, containing the reason of the error.
 If the error can contain sensitive information a **EMPTY JSON** will be returned.
 
+## Server to Board
