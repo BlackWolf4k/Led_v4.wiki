@@ -133,7 +133,16 @@ The client sends the following data using a **GET** request
  - code: 0x2001;
  - token;
 
-The server will responds with a **JSON** containing an dictionary of the sub-playlists with pairs of key:value like following: *"sub_playlist_id": "sub_playlist_name"*
+The server will responds with a **JSON** containing an dictionary of the sub-playlists with pairs of key:value like following:
+
+    {
+	    [
+		    {
+			    "id": "sub_playlist_id",
+			    "name": "sub_playlist_name"
+		    }
+	    ]
+    }
 
 **Example**
 
@@ -146,7 +155,16 @@ The client sends the following data using a **GET** request
  - sub_playlist_id: the id of the sub_playlist where to get the animations;
  - token;
 
-The server will responds with a **JSON** containing an dictionary of the animations with pairs of key:value like following: *"animation_id": "animation_name"*
+The server will responds with a **JSON** containing an dictionary of the animations with pairs of key:value like following:
+
+    {
+	    [
+		    {
+			    "id": "animation_id",
+			    "name": "animation_name"
+		    }
+	    ]
+    }
 
 **Example**
 
