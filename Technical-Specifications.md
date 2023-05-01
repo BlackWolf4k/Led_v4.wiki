@@ -5,7 +5,7 @@
 The board and the server communicate using **API** calls
 There are two main type of API communications:
 
- - **Board to Server**: is the most common and is the board that asks the server for information like email or configuration information;+
+ - **Board to Server**: is the most common and is the board that asks the server for information like email or configuration information;
  - **Server to Board**: is less common, the server asks the board for information like the running configuration of the board;
  - **General**: general access API calls, everyone can make this calls, and are used to get information about the animation system of a user;
 
@@ -91,6 +91,24 @@ The board GET request may containing a "responding" parameter.
 If this parameter is set to a **code** it means that the board is making this request because has received the message by the server ( maybe shared by other boards ) to make the request of that specific code
 
 ## Server to Board
+This type of communication **does not consist in starting HTTP/S communications** with the boards, but with **notifying an already connecting board** ( with a board-server communication ) that the server want's a board to make a specific request.
+This is made adding the "**Asking**" key in a response JSON of a board-server request.
+Inside this key's value there will be another 2 key-value containing the code of the requests that the board has to make and the id of the board that has to make the request.
+Here is how the JSON will be composed:
+
+    {
+	    "Asking": [ {
+		    "Code": board_server_request_code,
+		    "Board": board_id
+	    } ]
+    }
+
+When a board finds this "Asking" key will first check if the "Board" values is the same of it's id, in this case the board will make the request corresponding to the value of "Code", otherwise the board will **broadcast** the request. The boards that receive the broadcasted message will check the value of "Board" with theirs' code and if it is the same will respond, otherwise they will ignore it.
+When a board is responding to this kind of message will add a "Responding" parameter to the GET request. In this will be stored the code of the request that the board is making ( redundant ).
+When the server receives a call containing that parameter will detect that the board has not to be notified anymore.
+If no board responds to the previous steps that server will add once more the "Asking" element until it has boards to notify.
+This element is only sent to the boards of the same cluster.
+The "Asking" element is an array because the server may need to notify more boards.
 ## General
 Communications that can be started by the board, the server or any other terminal.
 With this API the client requests he's information about the animation system, like requiring he's sub-playlists or animations.
